@@ -82,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteTimeline
             .to('#animated-text .word', {
                 color: (index, target) => target.classList.contains('word-highlight') ? '#7c300c' : '#ffffff',
-                filter: (index, target) => target.classList.contains('word-highlight') ? 'saturate(1)' : 'none',
                 stagger: 0.1,
                 ease: 'none'
             })
@@ -335,159 +334,252 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 100);
     }
 
-    // --- Vertical Timeline Progress Line ---
+    // --- Pausa vídeo do Hero e animações infinitas fora da tela ---
+    const heroSection = document.getElementById('home');
+    const heroVideo = document.querySelector('.hero-bg-video');
+    if (heroSection && heroVideo) {
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const playPromise = heroVideo.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {});
+                    }
+                } else {
+                    heroVideo.pause();
+                }
+            });
+        }, { rootMargin: '100px 0px' });
+        videoObserver.observe(heroSection);
+    }
+
+    const animatedSections = document.querySelectorAll('.quote-section, .projects-section, .feedbacks-section, .main-footer');
+    if (animatedSections.length > 0) {
+        const animObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+            });
+        }, { rootMargin: '250px 0px' });
+
+        animatedSections.forEach(sec => {
+            sec.classList.add('anim-paused');
+            animObserver.observe(sec);
+        });
+    }
+
+    // --- Vertical Timeline Progress Line (GPU scaleY, zero layout thrashing) ---
     const progressLine = document.getElementById('timeline-progress-v');
     const timelineBody = document.querySelector('.timeline-body');
+    const timelineItems = Array.from(document.querySelectorAll('.timeline-item-wrapper')).map(item => ({
+        dot: item.querySelector('.timeline-v-dot'),
+        year: item.querySelector('.timeline-v-year'),
+        active: false
+    })).filter(item => item.dot && item.year);
+
+    let lastTimelineProgress = -1;
 
     const updateTimelineProgress = () => {
         if (!progressLine || !timelineBody) return;
 
+        // Fase 1: todas as leituras de layout juntas (evita forced reflow)
         const rect = timelineBody.getBoundingClientRect();
         const viewHeight = window.innerHeight;
-        const triggerPoint = viewHeight / 2;
-        
-        // Progress starts when top of timeline hits middle of screen
+        const triggerPoint = viewHeight * 0.5;
+        const dotTops = timelineItems.map(item => item.dot.getBoundingClientRect().top);
+
+        // Fase 2: cálculos + escritas apenas quando há alteração
         const startScroll = rect.top - triggerPoint;
-        const totalHeight = rect.height;
-        
+        const totalHeight = rect.height || 1;
+
         let progress = 0;
         if (startScroll < 0) {
-            progress = Math.min(Math.max((Math.abs(startScroll) / totalHeight) * 100, 0), 100);
+            progress = Math.min(Math.max(Math.abs(startScroll) / totalHeight, 0), 1);
         }
-        progressLine.style.height = `${progress}%`;
 
-        // Ativação dos anos e bolinhas (Saturation effect)
-        const timelineItems = document.querySelectorAll('.timeline-item-wrapper');
-        timelineItems.forEach(item => {
-            const dot = item.querySelector('.timeline-v-dot');
-            const year = item.querySelector('.timeline-v-year');
-            if (!dot || !year) return;
-            
-            const dotRect = dot.getBoundingClientRect();
-            
-            // Se o dot passou do ponto de gatilho (meio da tela)
-            if (dotRect.top <= triggerPoint) {
-                dot.classList.add('active');
-                year.classList.add('active');
-            } else {
-                dot.classList.remove('active');
-                year.classList.remove('active');
+        const roundedProgress = Math.round(progress * 1000) / 1000;
+        if (roundedProgress !== lastTimelineProgress) {
+            lastTimelineProgress = roundedProgress;
+            progressLine.style.transform = `translate3d(-50%, 0, 0) scaleY(${roundedProgress})`;
+        }
+
+        for (let i = 0; i < timelineItems.length; i++) {
+            const item = timelineItems[i];
+            const shouldBeActive = dotTops[i] <= triggerPoint;
+            if (shouldBeActive !== item.active) {
+                item.active = shouldBeActive;
+                item.dot.classList.toggle('active', shouldBeActive);
+                item.year.classList.toggle('active', shouldBeActive);
             }
-        });
+        }
     };
 
-    window.addEventListener('scroll', updateTimelineProgress);
-    window.addEventListener('resize', updateTimelineProgress);
-    onLanguageChangeCallbacks.push(() => requestAnimationFrame(updateTimelineProgress));
-    updateTimelineProgress(); // Initial check
-
-    // --- Project Card 3D Tilt & Mouse Interaction ---
+    // --- Project Card 3D Tilt & Mouse Interaction (rAF throttled) ---
     const cardTiltEffect = () => {
-        const cards = document.querySelectorAll(".project-card");
-        
+        const cards = document.querySelectorAll('.project-card');
+
         cards.forEach(card => {
-            const visual = card.querySelector(".project-card-visual");
+            const visual = card.querySelector('.project-card-visual');
             if (!visual) return;
-            
+
             let rect = null;
+            let rafId = null;
+            let lastEvent = null;
+
+            const applyTilt = () => {
+                rafId = null;
+                if (!lastEvent || !rect) return;
+
+                const x = lastEvent.clientX - rect.left;
+                const y = lastEvent.clientY - rect.top;
+
+                visual.style.setProperty('--mouse-x', `${x}px`);
+                visual.style.setProperty('--mouse-y', `${y}px`);
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -7;
+                const rotateY = ((x - centerX) / centerX) * 7;
+
+                visual.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            };
 
             card.addEventListener('mouseenter', () => {
                 rect = card.getBoundingClientRect();
             });
 
-            card.addEventListener('mousemove', e => {
+            card.addEventListener('mousemove', (e) => {
                 if (!rect) rect = card.getBoundingClientRect();
-                
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                // Flashlight vars (passados para o visual)
-                visual.style.setProperty("--mouse-x", `${x}px`);
-                visual.style.setProperty("--mouse-y", `${y}px`);
-                
-                // 3D Tilt calculation
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = ((y - centerY) / centerY) * -7; 
-                const rotateY = ((x - centerX) / centerX) * 7;
-                
-                visual.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            });
-            
+                lastEvent = e;
+                if (!rafId) {
+                    rafId = requestAnimationFrame(applyTilt);
+                }
+            }, { passive: true });
+
             card.addEventListener('mouseleave', () => {
                 rect = null;
-                visual.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                lastEvent = null;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                visual.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
             });
         });
     };
 
     cardTiltEffect();
 
-    // --- Stacking Cards Effect ---
+    // --- Stacking Cards Effect (batched reads/writes + GPU dim overlay) ---
+    const projectsSection = document.querySelector('.projects-section');
+    let updateStack = () => {};
+
     const initStackingCards = () => {
         const parent = document.querySelector('.projects-grid');
-        const cards = document.querySelectorAll('.project-card');
-        if (!parent || cards.length === 0) return;
+        const cardNodes = Array.from(document.querySelectorAll('.project-card'));
+        if (!parent || cardNodes.length === 0) return;
 
-        // Envolve as classes visuais num wrapper limpo para evitar conflitos de tilt hover ou entrance CSS
-        cards.forEach((card) => {
+        // Envolve as classes visuais num wrapper limpo + overlay leve de escurecimento na GPU
+        const stackItems = cardNodes.map((card) => {
             const visual = card.querySelector('.project-card-visual');
-            if (visual) {
-                const stackWrapper = document.createElement('div');
-                stackWrapper.className = 'project-stack-wrapper';
-                card.appendChild(stackWrapper);
-                stackWrapper.appendChild(visual);
-            }
-        });
+            if (!visual) return null;
 
-        const updateStack = () => {
-            const stickyTop = window.innerHeight * 0.20;
-            const gap = window.innerHeight * 0.30;
-            
-            cards.forEach((card, index) => {
-                const stackWrapper = card.querySelector('.project-stack-wrapper');
-                if (!stackWrapper) return;
-                
+            const stackWrapper = document.createElement('div');
+            stackWrapper.className = 'project-stack-wrapper';
+            card.appendChild(stackWrapper);
+            stackWrapper.appendChild(visual);
+
+            const dimOverlay = document.createElement('div');
+            dimOverlay.className = 'project-dim-overlay';
+            visual.appendChild(dimOverlay);
+
+            return {
+                card,
+                stackWrapper,
+                dimOverlay,
+                lastTransform: '',
+                lastDim: ''
+            };
+        }).filter(Boolean);
+
+        let wasOutsideViewport = false;
+
+        updateStack = () => {
+            const viewHeight = window.innerHeight;
+
+            if (projectsSection) {
+                const sectionRect = projectsSection.getBoundingClientRect();
+                const isFarOutside = sectionRect.bottom < -viewHeight * 0.5 || sectionRect.top > viewHeight * 1.5;
+                if (isFarOutside) {
+                    if (wasOutsideViewport) return;
+                    wasOutsideViewport = true;
+                } else {
+                    wasOutsideViewport = false;
+                }
+            }
+
+            const stickyTop = viewHeight * 0.20;
+            const gap = viewHeight * 0.30;
+
+            // Fase 1: todas as leituras de layout juntas
+            const rects = stackItems.map(item => item.card.getBoundingClientRect());
+
+            // Fase 2: cálculos + escritas apenas quando o valor mudou
+            for (let index = 0; index < stackItems.length; index++) {
+                const item = stackItems[index];
                 let scale = 1;
-                let brightness = 1;
+                let dimOpacity = 0;
                 let yOffset = 0;
-                
-                if (index < cards.length - 1) {
-                    const nextCard = cards[index + 1];
-                    // Calcula a distância exata até o proximo card
-                    const distanceToNext = card.getBoundingClientRect().height + gap;
-                    
-                    // A distância que o PRÓXIMO card está do ponto de ancoragem (stickyTop)
-                    const distanceToStick = nextCard.getBoundingClientRect().top - stickyTop;
-                    
-                    // levels -> fração do percurso já feito pelo próximo card rumo ao topo do atual
-                    // Se distanceToStick = distanceToNext (ta na base), levels = 0
-                    // Se distanceToStick = 0 (ta no topo), levels = 1
-                    let levels = 1 - (distanceToStick / distanceToNext);
-                    levels = Math.max(0, Math.min(1, levels)); // Força limites de 0 a 1
-                    
+
+                if (index < stackItems.length - 1) {
+                    const distanceToNext = rects[index].height + gap;
+                    const distanceToStick = rects[index + 1].top - stickyTop;
+
+                    let levels = 1 - (distanceToStick / (distanceToNext || 1));
+                    levels = Math.max(0, Math.min(1, levels));
+
                     if (levels > 0) {
-                        scale = 1 - (levels * 0.15); // Encolhimento super perceptivo de 15%
-                        
-                        yOffset = -(levels * 40); // Move 40px PARA CIMA para criar o degrau visual
-                        
-                        brightness = 1 - (levels * 0.5); 
-                        brightness = Math.max(0.3, brightness); // Teto de iluminação
+                        scale = 1 - (levels * 0.15);
+                        yOffset = -(levels * 40);
+                        // Equivale visualmente ao filter: brightness(1 -> 0.3) sem custo de filtro por frame
+                        dimOpacity = Math.min(0.7, levels * 0.5);
                     }
                 }
-                
-                stackWrapper.style.transform = `translateY(${yOffset}px) scale(${scale})`;
-                stackWrapper.style.filter = `brightness(${brightness})`;
-            });
-        };
 
-        window.addEventListener('scroll', () => requestAnimationFrame(updateStack), { passive: true });
-        window.addEventListener('resize', () => requestAnimationFrame(updateStack), { passive: true });
-        onLanguageChangeCallbacks.push(() => requestAnimationFrame(updateStack));
-        updateStack();
+                const nextTransform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+                const nextDim = dimOpacity.toFixed(3);
+
+                if (nextTransform !== item.lastTransform) {
+                    item.lastTransform = nextTransform;
+                    item.stackWrapper.style.transform = nextTransform;
+                }
+                if (nextDim !== item.lastDim) {
+                    item.lastDim = nextDim;
+                    item.dimOverlay.style.opacity = nextDim;
+                }
+            }
+        };
     };
 
     initStackingCards();
+
+    // --- Scheduler único de scroll/resize com deduplicação de rAF ---
+    let scrollTicking = false;
+    const runScrollUpdates = () => {
+        scrollTicking = false;
+        updateTimelineProgress();
+        updateStack();
+    };
+
+    const scheduleScrollUpdates = () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(runScrollUpdates);
+        }
+    };
+
+    window.addEventListener('scroll', scheduleScrollUpdates, { passive: true });
+    window.addEventListener('resize', scheduleScrollUpdates, { passive: true });
+    onLanguageChangeCallbacks.push(scheduleScrollUpdates);
+    runScrollUpdates();
 });
 
