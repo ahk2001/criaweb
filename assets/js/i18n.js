@@ -297,6 +297,13 @@
     }
 
     function detectInitialLanguage() {
+        // Limpa eventual preferência antiga salva em localStorage para garantir início padrão em espanhol
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {
+            // Ignore storage access issues
+        }
+
         try {
             const urlLang = new URLSearchParams(window.location.search).get('lang');
             if (urlLang && SUPPORTED_LANGS.includes(urlLang.toLowerCase())) {
@@ -306,24 +313,11 @@
             // Ignore URL parsing issues
         }
 
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved && SUPPORTED_LANGS.includes(saved)) {
-                return saved;
-            }
-        } catch (_) {
-            // Ignore storage access issues
-        }
-
         return DEFAULT_LANG;
     }
 
-    function saveLanguage(lang) {
-        try {
-            localStorage.setItem(STORAGE_KEY, lang);
-        } catch (_) {
-            // Ignore storage access issues
-        }
+    function saveLanguage() {
+        // Sem persistência entre recarregamentos: novas visitas sempre iniciam em espanhol (ES)
     }
 
     function getWhatsAppUrl(lang) {

@@ -497,7 +497,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 stackWrapper,
                 dimOverlay,
                 lastTransform: '',
-                lastDim: ''
+                lastDim: '',
+                lastHidden: false
             };
         }).filter(Boolean);
 
@@ -523,26 +524,39 @@ document.addEventListener('DOMContentLoaded', () => {
             // Fase 1: todas as leituras de layout juntas
             const rects = stackItems.map(item => item.card.getBoundingClientRect());
 
-            // Fase 2: cálculos + escritas apenas quando o valor mudou
+            // Calcula todos os níveis de empilhamento primeiro para permitir culling de cards 100% cobertos
+            const levelsArr = new Array(stackItems.length).fill(0);
+            for (let index = 0; index < stackItems.length - 1; index++) {
+                const distanceToNext = rects[index].height + gap;
+                const distanceToStick = rects[index + 1].top - stickyTop;
+                let levels = 1 - (distanceToStick / (distanceToNext || 1));
+                levelsArr[index] = Math.max(0, Math.min(1, levels));
+            }
+
+            // Fase 2: escritas apenas quando o valor mudou + ocultação de cards totalmente cobertos
             for (let index = 0; index < stackItems.length; index++) {
                 const item = stackItems[index];
+                const isFullyCovered =
+                    index < stackItems.length - 2 &&
+                    levelsArr[index + 1] >= 0.995 &&
+                    rects[index + 1].height >= rects[index].height - 2;
+
+                if (isFullyCovered !== item.lastHidden) {
+                    item.lastHidden = isFullyCovered;
+                    item.stackWrapper.style.visibility = isFullyCovered ? 'hidden' : 'visible';
+                }
+
+                if (isFullyCovered) continue;
+
+                const levels = levelsArr[index];
                 let scale = 1;
                 let dimOpacity = 0;
                 let yOffset = 0;
 
-                if (index < stackItems.length - 1) {
-                    const distanceToNext = rects[index].height + gap;
-                    const distanceToStick = rects[index + 1].top - stickyTop;
-
-                    let levels = 1 - (distanceToStick / (distanceToNext || 1));
-                    levels = Math.max(0, Math.min(1, levels));
-
-                    if (levels > 0) {
-                        scale = 1 - (levels * 0.15);
-                        yOffset = -(levels * 40);
-                        // Equivale visualmente ao filter: brightness(1 -> 0.3) sem custo de filtro por frame
-                        dimOpacity = Math.min(0.7, levels * 0.5);
-                    }
+                if (levels > 0) {
+                    scale = 1 - (levels * 0.15);
+                    yOffset = -(levels * 40);
+                    dimOpacity = Math.min(0.7, levels * 0.5);
                 }
 
                 const nextTransform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
