@@ -1,33 +1,65 @@
 document.addEventListener('DOMContentLoaded', () => {
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+    }
+
     // === GSAP Text Reveal & Parallax (Section: Sobre Nós / Services) ===
     const animatedText = document.getElementById('animated-text');
-    if (animatedText && typeof gsap !== 'undefined') {
-        const textStr = animatedText.innerText.trim();
-        animatedText.innerHTML = ''; // Limpa o conteúdo atual
-        
-        // Separa a frase principal da frase em destaque
-        const textParts = textStr.split('soluções reais."');
-        const normalWords = textParts[0].trim().split(' ');
-        const highlightWords = 'soluções reais."'.split(' ');
+    let quoteTimeline = null;
 
-        // Adiciona as palavras normais
+    const renderQuoteAnimation = (normalText, highlightText, shouldRefresh = false) => {
+        if (!animatedText) return;
+
+        // Limpa timeline e ScrollTrigger anteriores antes de reconstruir o texto
+        if (quoteTimeline) {
+            if (quoteTimeline.scrollTrigger) {
+                quoteTimeline.scrollTrigger.kill(true);
+            }
+            quoteTimeline.kill();
+            quoteTimeline = null;
+        }
+
+        const authorInfo = document.querySelector('.author-info');
+
+        if (typeof gsap === 'undefined') {
+            animatedText.innerHTML = '';
+            animatedText.appendChild(document.createTextNode(`${normalText} `));
+            const fallbackSerif = document.createElement('span');
+            fallbackSerif.className = 'serif-italic';
+            fallbackSerif.textContent = highlightText;
+            animatedText.appendChild(fallbackSerif);
+            if (authorInfo) {
+                authorInfo.style.opacity = '1';
+                authorInfo.style.transform = 'translateY(0)';
+            }
+            return;
+        }
+
+        if (authorInfo) {
+            gsap.set(authorInfo, { clearProps: 'opacity,transform' });
+        }
+
+        animatedText.innerHTML = '';
+
+        const normalWords = normalText.trim().split(/\s+/);
+        const highlightWords = highlightText.trim().split(/\s+/);
+
         normalWords.forEach(word => {
-            if(!word) return;
+            if (!word) return;
             const span = document.createElement('span');
             span.className = 'word word-normal';
-            span.innerText = word;
+            span.textContent = word;
             animatedText.appendChild(span);
-            animatedText.appendChild(document.createTextNode(' ')); // Espaço explícito entre as palavras
+            animatedText.appendChild(document.createTextNode(' '));
         });
 
-        // Adiciona o bloco com "soluções reais." (itálico e destaque)
         const serifWrapper = document.createElement('span');
         serifWrapper.className = 'serif-italic';
         highlightWords.forEach((word, idx) => {
-            if(!word) return;
+            if (!word) return;
             const span = document.createElement('span');
             span.className = 'word word-highlight';
-            span.innerText = word;
+            span.textContent = word;
             serifWrapper.appendChild(span);
             if (idx < highlightWords.length - 1) {
                 serifWrapper.appendChild(document.createTextNode(' '));
@@ -36,30 +68,190 @@ document.addEventListener('DOMContentLoaded', () => {
         animatedText.appendChild(serifWrapper);
 
         // Fixando (Pin) a secção no meio da tela enquanto o texto revela
-        const tl = gsap.timeline({
+        quoteTimeline = gsap.timeline({
             scrollTrigger: {
                 trigger: '.quote-section',
-                start: "center center", // Prende quando a secção atingir o centro
-                end: "+=200%", // Aumentado de 150% para 200% para dar mais espaço de scroll total
+                start: 'center center',
+                end: '+=200%',
                 pin: true,
                 scrub: 1
             }
         });
 
-        // Revela as palavras na ordem natural do DOM (stagger) 
-        tl.to('.word', {
-            color: (index, target) => target.classList.contains('word-highlight') ? "#7c300c" : "#ffffff",
-            filter: (index, target) => target.classList.contains('word-highlight') ? "saturate(1)" : "none",
-            stagger: 0.1,
-            ease: "none"
-        })
-        .to('.author-info', {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out"
-        }, "+=0.1")
-        .to({}, { duration: 1 }); // Adiciona um "tempo morto" no final da timeline para travar o scroll após revelar tudo
+        // Revela as palavras na ordem natural do DOM (stagger)
+        quoteTimeline
+            .to('#animated-text .word', {
+                color: (index, target) => target.classList.contains('word-highlight') ? '#7c300c' : '#ffffff',
+                filter: (index, target) => target.classList.contains('word-highlight') ? 'saturate(1)' : 'none',
+                stagger: 0.1,
+                ease: 'none'
+            })
+            .to('.author-info', {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                ease: 'power2.out'
+            }, '+=0.1')
+            .to({}, { duration: 1 });
+
+        if (shouldRefresh && typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+        }
+    };
+
+    // === Sistema de Idiomas (PT / EN / ES) ===
+    const i18n = window.CriaWebI18n;
+    const langSwitcher = document.getElementById('lang-switcher');
+    const langTrigger = document.getElementById('lang-trigger');
+    const langCurrent = document.getElementById('lang-current');
+    const langOptions = document.querySelectorAll('.lang-option');
+
+    const closeLangDropdown = () => {
+        if (!langSwitcher || !langTrigger) return;
+        langSwitcher.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+    };
+
+    const openLangDropdown = () => {
+        if (!langSwitcher || !langTrigger) return;
+        langSwitcher.classList.add('open');
+        langTrigger.setAttribute('aria-expanded', 'true');
+    };
+
+    let currentLang = 'pt';
+    let onLanguageChangeCallbacks = [];
+
+    const applyLanguage = (lang, { persist = false, isInitial = false } = {}) => {
+        if (!i18n) return;
+        const targetLang = i18n.supportedLangs.includes(lang) ? lang : 'pt';
+        const dict = i18n.translations[targetLang];
+        if (!dict) return;
+
+        currentLang = targetLang;
+        document.documentElement.lang = dict.htmlLang;
+        document.title = dict.title;
+
+        const metaDescription = document.querySelector('meta[name="description"]');
+        if (metaDescription && dict.description) {
+            metaDescription.setAttribute('content', dict.description);
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const value = i18n.resolvePath(dict, el.dataset.i18n);
+            if (typeof value === 'string') {
+                el.textContent = value;
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+            const value = i18n.resolvePath(dict, el.dataset.i18nHtml);
+            if (typeof value === 'string') {
+                el.innerHTML = value;
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+            const value = i18n.resolvePath(dict, el.dataset.i18nAlt);
+            if (typeof value === 'string') {
+                el.setAttribute('alt', value);
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+            const value = i18n.resolvePath(dict, el.dataset.i18nAria);
+            if (typeof value === 'string') {
+                el.setAttribute('aria-label', value);
+            }
+        });
+
+        const whatsappUrl = i18n.getWhatsAppUrl(targetLang);
+        document.querySelectorAll('[data-i18n-whatsapp]').forEach(link => {
+            link.setAttribute('href', whatsappUrl);
+        });
+
+        if (dict.quote) {
+            renderQuoteAnimation(dict.quote.normal, dict.quote.highlight, !isInitial);
+        }
+
+        if (langCurrent) {
+            langCurrent.textContent = dict.code;
+        }
+
+        langOptions.forEach(option => {
+            const isSelected = option.dataset.lang === targetLang;
+            option.classList.toggle('active', isSelected);
+            option.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+
+        if (persist) {
+            i18n.saveLanguage(targetLang);
+        }
+
+        onLanguageChangeCallbacks.forEach(cb => cb(targetLang));
+    };
+
+    if (langSwitcher && langTrigger) {
+        langTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (langSwitcher.classList.contains('open')) {
+                closeLangDropdown();
+            } else {
+                openLangDropdown();
+            }
+        });
+
+        langOptions.forEach((option, index) => {
+            option.addEventListener('click', () => {
+                const chosenLang = option.dataset.lang;
+                if (chosenLang && chosenLang !== currentLang) {
+                    applyLanguage(chosenLang, { persist: true });
+                }
+                closeLangDropdown();
+                langTrigger.focus();
+            });
+
+            option.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const next = langOptions[(index + 1) % langOptions.length];
+                    if (next) next.focus();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prev = langOptions[(index - 1 + langOptions.length) % langOptions.length];
+                    if (prev) prev.focus();
+                }
+            });
+        });
+
+        langTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                openLangDropdown();
+                const activeOpt = langSwitcher.querySelector('.lang-option.active') || langOptions[0];
+                if (activeOpt) activeOpt.focus();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!langSwitcher.contains(e.target)) {
+                closeLangDropdown();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && langSwitcher.classList.contains('open')) {
+                closeLangDropdown();
+                langTrigger.focus();
+            }
+        });
+    }
+
+    if (i18n) {
+        applyLanguage(i18n.detectInitialLanguage(), { persist: false, isInitial: true });
+    } else if (animatedText) {
+        const textStr = animatedText.innerText.trim();
+        const textParts = textStr.split('soluções reais."');
+        renderQuoteAnimation(textParts[0] || textStr, 'soluções reais."', false);
     }
 
     // Scroll Suave para Links Internos (Navbar)
@@ -160,8 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let progress = 0;
         if (startScroll < 0) {
             progress = Math.min(Math.max((Math.abs(startScroll) / totalHeight) * 100, 0), 100);
-            progressLine.style.height = `${progress}%`;
         }
+        progressLine.style.height = `${progress}%`;
 
         // Ativação dos anos e bolinhas (Saturation effect)
         const timelineItems = document.querySelectorAll('.timeline-item-wrapper');
@@ -185,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', updateTimelineProgress);
     window.addEventListener('resize', updateTimelineProgress);
+    onLanguageChangeCallbacks.push(() => requestAnimationFrame(updateTimelineProgress));
     updateTimelineProgress(); // Initial check
 
     // --- Project Card 3D Tilt & Mouse Interaction ---
@@ -290,6 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.addEventListener('scroll', () => requestAnimationFrame(updateStack), { passive: true });
         window.addEventListener('resize', () => requestAnimationFrame(updateStack), { passive: true });
+        onLanguageChangeCallbacks.push(() => requestAnimationFrame(updateStack));
         updateStack();
     };
 

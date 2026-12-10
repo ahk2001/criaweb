@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CriaWeb - Agência de Web Design e Desenvolvimento</title>
+    <meta name="description"
+        content="Sites modernos, rápidos e focados em resultados para o seu negócio. Design que converte e presença que marca com a CriaWeb.">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <!-- Google Fonts -->
@@ -21,7 +23,7 @@
     <!-- Preloader -->
     <div id="preloader">
         <div class="glitch-wrapper">
-            <img src="assets/img/sem fundo preto.webp" alt="Loading" class="glitch-img">
+            <img src="assets/img/sem fundo preto.webp" alt="Carregando" data-i18n-alt="preloaderAlt" class="glitch-img">
         </div>
     </div>
 
@@ -29,20 +31,62 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-left">
-                <img src="assets/img/toda branca.png" alt="CriaWeb Logo" class="logo-img">
+                <a href="#home" class="logo-link" aria-label="CriaWeb">
+                    <img src="assets/img/toda branca.png" alt="CriaWeb Logo" class="logo-img">
+                </a>
             </div>
             <div class="nav-center">
                 <div class="nav-pills">
-                    <a href="#home">Início</a>
-                    <a href="#services">Sobre</a>
-                    <a href="#about">Timeline</a>
-                    <a href="#projects">Portfólio</a>
-                    <a href="#feedbacks">Feedbacks</a>
+                    <a href="#home" data-i18n="nav.home">Início</a>
+                    <a href="#services" data-i18n="nav.about">Sobre</a>
+                    <a href="#about" data-i18n="nav.timeline">Timeline</a>
+                    <a href="#projects" data-i18n="nav.portfolio">Portfólio</a>
+                    <a href="#feedbacks" data-i18n="nav.feedbacks">Feedbacks</a>
                 </div>
             </div>
             <div class="nav-right">
-                <a href="https://wa.me/5547991959708?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20site%20profissional!"
-                    target="_blank" class="btn-template">
+                <div class="lang-switcher" id="lang-switcher">
+                    <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="listbox"
+                        aria-expanded="false" aria-label="Selecionar idioma" data-i18n-aria="langSelectorAria">
+                        <svg class="lang-globe-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M2 12h20"></path>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                        </svg>
+                        <span class="lang-current" id="lang-current">PT</span>
+                        <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown" role="listbox" aria-label="Selecionar idioma"
+                        data-i18n-aria="langSelectorAria">
+                        <button type="button" class="lang-option active" role="option" aria-selected="true"
+                            data-lang="pt">
+                            <span class="lang-option-code">PT</span>
+                            <span class="lang-option-name">Português</span>
+                            <span class="lang-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="en">
+                            <span class="lang-option-code">EN</span>
+                            <span class="lang-option-name">English</span>
+                            <span class="lang-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es">
+                            <span class="lang-option-code">ES</span>
+                            <span class="lang-option-name">Español</span>
+                            <span class="lang-option-check" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
+                <a href="https://wa.me/5547991959708?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20site%20profissional!"
+                    target="_blank" rel="noopener noreferrer" class="btn-template" data-i18n="nav.cta"
+                    data-i18n-whatsapp>
                     Iniciar Projeto
                 </a>
             </div>
@@ -62,27 +106,29 @@
             <div class="hero-content">
                 <div class="pill-badge reveal-item" style="--delay: 0.2s">
                     <span class="dot"></span>
-                    AGÊNCIA DE WEB DESIGN E DESENVOLVIMENTO
+                    <span data-i18n="hero.badge">AGÊNCIA DE WEB DESIGN E DESENVOLVIMENTO</span>
                 </div>
 
-                <h1 class="hero-title reveal-item" style="--delay: 0.3s">
+                <h1 class="hero-title reveal-item" style="--delay: 0.3s" data-i18n-html="hero.titleHtml">
                     Design que converte. Presença que <br> marca. <span class="serif-italic">Com a CRIAWEB.</span>
                 </h1>
 
-                <p class="hero-subtitle reveal-item" style="--delay: 0.4s">
+                <p class="hero-subtitle reveal-item" style="--delay: 0.4s" data-i18n="hero.subtitle">
                     Sites modernos, rápidos e focados em resultados para o seu negócio.
                 </p>
 
                 <div class="reveal-item" style="--delay: 0.5s">
-                    <a href="https://wa.me/5547991959708?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20site%20profissional!"
-                        target="_blank" class="btn-book">
+                    <a href="https://wa.me/5547991959708?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20site%20profissional!"
+                        target="_blank" rel="noopener noreferrer" class="btn-book" data-i18n="hero.cta"
+                        data-i18n-whatsapp>
                         Solicitar Orçamento ↗
                     </a>
                 </div>
 
                 <div class="hero-socials reveal-item" style="--delay: 0.6s">
                     <div class="social-links">
-                        <a href="https://instagram.com/agenciacriaweb" target="_blank" class="social-icon">
+                        <a href="https://instagram.com/agenciacriaweb" target="_blank" rel="noopener noreferrer"
+                            class="social-icon" aria-label="Instagram da CriaWeb" data-i18n-aria="instagramAria">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -92,8 +138,6 @@
                     </div>
                 </div>
             </div>
-        </section>
-
         </section>
 
         <!-- Quote Section -->
@@ -107,19 +151,20 @@
                                 d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                         </svg>
                     </span>
-                    NOSSA ABORDAGEM
+                    <span data-i18n="quote.badge">NOSSA ABORDAGEM</span>
                 </div>
 
                 <h2 class="quote-text" id="animated-text">
-                    Nós descobrimos a essência da sua marca, quem são seus usuários e como o design pode impulsionar
+                    "Nós descobrimos a essência da sua marca, quem são seus usuários e como o design pode impulsionar
                     suas vendas. A melhor parte é que nós construímos e lançamos soluções reais."
                 </h2>
 
                 <div class="author-info">
                     <div class="avatar-wrapper">
-                        <img src="assets/img/sem fundo preto.png" alt="Autor" class="author-avatar">
+                        <img src="assets/img/sem fundo preto.png" alt="Autor" data-i18n-alt="quote.authorAlt"
+                            class="author-avatar">
                     </div>
-                    <span class="author-role">Fundador & Web Designer</span>
+                    <span class="author-role" data-i18n="quote.authorRole">Fundador & Web Designer</span>
                 </div>
             </div>
         </section>
@@ -136,11 +181,12 @@
                                 d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                         </svg>
                     </span>
-                    NOSSA TRAJETÓRIA
+                    <span data-i18n="timeline.badge">NOSSA TRAJETÓRIA</span>
                 </div>
 
                 <h2 class="hero-title reveal-item"
-                    style="text-align: center; margin-bottom: 80px; max-width: 1000px; margin-inline: auto; --delay: 0.2s;">
+                    style="text-align: center; margin-bottom: 80px; max-width: 1000px; margin-inline: auto; --delay: 0.2s;"
+                    data-i18n-html="timeline.titleHtml">
                     A evolução contínua do <br> <span class="serif-italic">nosso design.</span>
                 </h2>
 
@@ -155,9 +201,11 @@
                             <span class="timeline-v-year">2021</span>
                             <div class="timeline-card-glass">
                                 <h3 class="company-name"
-                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;">
+                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;"
+                                    data-i18n="timeline.item2021Title">
                                     A Centelha Criativa</h3>
-                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;">
+                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;"
+                                    data-i18n="timeline.item2021Desc">
                                     Onde a paixão virou profissão. Mergulho profundo no autodidatismo, transformando a
                                     curiosidade em domínio dos fundamentos de UI/UX e desenvolvimento. Os primeiros
                                     códigos são escritos e os primeiros pixels ganham vida na tela.
@@ -173,9 +221,11 @@
                             <span class="timeline-v-year">2023</span>
                             <div class="timeline-card-glass">
                                 <h3 class="company-name"
-                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;">
+                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;"
+                                    data-i18n="timeline.item2023Title">
                                     Fundação da Cria Web</h3>
-                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;">
+                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;"
+                                    data-i18n="timeline.item2023Desc">
                                     De projetos isolados para a criação de uma marca. A agência nasce com a missão de ir
                                     além de templates prontos, unindo estética de alto nível a uma performance
                                     impecável. O foco passa a ser construir presença digital com propósito e identidade.
@@ -191,9 +241,11 @@
                             <span class="timeline-v-year">2025</span>
                             <div class="timeline-card-glass">
                                 <h3 class="company-name"
-                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;">
+                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;"
+                                    data-i18n="timeline.item2025Title">
                                     Design Orientado a Resultados</h3>
-                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;">
+                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;"
+                                    data-i18n="timeline.item2025Desc">
                                     A evolução do nosso processo de entrega. Cada interface, tipografia e respiro passa
                                     a ser projetado de forma estratégica. O design deixa de ser apenas sobre "ficar
                                     bonito" e passa a ser uma ferramenta de usabilidade focada em conversão e retenção.
@@ -209,9 +261,11 @@
                             <span class="timeline-v-year">2026</span>
                             <div class="timeline-card-glass">
                                 <h3 class="company-name"
-                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;">
+                                    style="margin-bottom: 8px; font-family: var(--font-serif); font-size: 2rem; font-style: italic;"
+                                    data-i18n="timeline.item2026Title">
                                     A Revolução do Workflow</h3>
-                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;">
+                                <p class="job-desc" style="color: var(--text-secondary); font-size: 1rem;"
+                                    data-i18n="timeline.item2026Desc">
                                     Integração massiva de ferramentas de Inteligência Artificial em nossos processos
                                     diários. Desde a arquitetura da informação até a otimização de performance, a IA nos
                                     permite automatizar tarefas repetitivas e focar no que realmente importa: criar
@@ -244,18 +298,19 @@
                                 d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                         </svg>
                     </span>
-                    NOSSO PORTFÓLIO
+                    <span data-i18n="projects.badge">NOSSO PORTFÓLIO</span>
                 </div>
 
                 <h2 class="hero-title reveal-item"
-                    style="text-align: center; margin-bottom: 4rem; max-width: 1000px; margin-inline: auto; --delay: 0.2s;">
+                    style="text-align: center; margin-bottom: 4rem; max-width: 1000px; margin-inline: auto; --delay: 0.2s;"
+                    data-i18n-html="projects.titleHtml">
                     Projetos que <br> <span class="serif-italic">já criamos.</span>
                 </h2>
 
                 <div class="projects-grid">
                     <!-- Project 1 -->
-                    <a href="https://axioma-two.vercel.app/" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://axioma-two.vercel.app/" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -263,18 +318,19 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">Institucional</span>
+                                    <span class="company" data-i18n="projects.p1Category">Institucional</span>
                                 </div>
                                 <h3 class="project-title">Axioma<br>Construtora</h3>
-                                <p class="project-desc">Destaque para a presença corporativa premium e o portfólio de
+                                <p class="project-desc" data-i18n="projects.p1Desc">Destaque para a presença
+                                    corporativa premium e o portfólio de
                                     obras com navegação imersiva.</p>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 2 -->
-                    <a href="https://bierebarba.vercel.app/" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://bierebarba.vercel.app/" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -282,18 +338,20 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">Institucional & Agendamento</span>
+                                    <span class="company" data-i18n="projects.p2Category">Institucional &
+                                        Agendamento</span>
                                 </div>
                                 <h3 class="project-title">Bier &<br>Barba</h3>
-                                <p class="project-desc">Focado na experiência híbrida de barbearia e cervejas
+                                <p class="project-desc" data-i18n="projects.p2Desc">Focado na experiência híbrida de
+                                    barbearia e cervejas
                                     artesanais, com um sistema de agendamento integrado.</p>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 3 -->
-                    <a href="https://mesa-agora.vercel.app/" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://mesa-agora.vercel.app/" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -301,18 +359,19 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">E-commerce</span>
+                                    <span class="company" data-i18n="projects.p3Category">E-commerce</span>
                                 </div>
                                 <h3 class="project-title">Mesa<br>Ágora</h3>
-                                <p class="project-desc">Uma plataforma de e-commerce centrada na beleza e
+                                <p class="project-desc" data-i18n="projects.p3Desc">Uma plataforma de e-commerce
+                                    centrada na beleza e
                                     particularidades de uma mesa que eleva o padrão de qualquer ambiente.</p>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 4 -->
-                    <a href="https://nathantransportes.com/" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://nathantransportes.com/" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -320,18 +379,19 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">Portal Corporativo</span>
+                                    <span class="company" data-i18n="projects.p4Category">Portal Corporativo</span>
                                 </div>
                                 <h3 class="project-title">Nathan<br>Transportes</h3>
-                                <p class="project-desc">Um portal corporativo robusto com sistema de entrega integrada.
+                                <p class="project-desc" data-i18n="projects.p4Desc">Um portal corporativo robusto com
+                                    sistema de entrega integrada.
                                 </p>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 5 -->
-                    <a href="https://santadesign.vercel.app/" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://santadesign.vercel.app/" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -339,18 +399,19 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">Portfólio Dinâmico</span>
+                                    <span class="company" data-i18n="projects.p5Category">Portfólio Dinâmico</span>
                                 </div>
                                 <h3 class="project-title">Santa<br>Design</h3>
-                                <p class="project-desc">Um site de portfólio dinâmico para uma agência criativa, focado
+                                <p class="project-desc" data-i18n="projects.p5Desc">Um site de portfólio dinâmico para
+                                    uma agência criativa, focado
                                     na narrativa visual forte de jogadores.</p>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 6 -->
-                    <a href="https://vorastudio.vercel.app" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://vorastudio.vercel.app" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -358,18 +419,19 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">Studio de Lash Design</span>
+                                    <span class="company" data-i18n="projects.p6Category">Studio de Lash Design</span>
                                 </div>
                                 <h3 class="project-title">VÖRA<br>Studio</h3>
-                                <p class="project-desc">Um site elegante e minimalista para um studio de lash design de
+                                <p class="project-desc" data-i18n="projects.p6Desc">Um site elegante e minimalista para
+                                    um studio de lash design de
                                     alto padrão, transmitindo sofisticação e cuidado em cada detalhe.</p>
                             </div>
                         </div>
                     </a>
 
                     <!-- Project 7 -->
-                    <a href="https://kryptoncar.vercel.app/" target="_blank" class="project-card"
-                        style="--delay: 0.1s; text-decoration: none;">
+                    <a href="https://kryptoncar.vercel.app/" target="_blank" rel="noopener noreferrer"
+                        class="project-card" style="--delay: 0.1s; text-decoration: none;">
                         <div class="project-card-visual">
                             <div class="project-inner-grid"></div>
                             <div class="project-img-wrapper">
@@ -377,10 +439,12 @@
                             </div>
                             <div class="project-info">
                                 <div class="project-meta">
-                                    <span class="company">Estética Automotiva Ultra-Premium</span>
+                                    <span class="company" data-i18n="projects.p7Category">Estética Automotiva
+                                        Ultra-Premium</span>
                                 </div>
                                 <h3 class="project-title">Krypton<br>Car</h3>
-                                <p class="project-desc">Uma plataforma imersiva e de altíssimo nível para um estúdio de
+                                <p class="project-desc" data-i18n="projects.p7Desc">Uma plataforma imersiva e de
+                                    altíssimo nível para um estúdio de
                                     estética automotiva de luxo, unindo sofisticação e interações dinâmicas.</p>
                             </div>
                         </div>
@@ -401,11 +465,12 @@
                                 d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                         </svg>
                     </span>
-                    FEEDBACKS
+                    <span data-i18n="feedbacks.badge">FEEDBACKS</span>
                 </div>
 
                 <h2 class="hero-title reveal-item"
-                    style="text-align: center; margin-bottom: 5rem; max-width: 1000px; margin-inline: auto; --delay: 0.2s;">
+                    style="text-align: center; margin-bottom: 5rem; max-width: 1000px; margin-inline: auto; --delay: 0.2s;"
+                    data-i18n-html="feedbacks.titleHtml">
                     O que dizem sobre o <br> <span class="serif-italic">nosso trabalho.</span>
                 </h2>
 
@@ -416,107 +481,123 @@
                             <!-- Feedback 1 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Entregaram nossa landing page antes do prazo e com foco total
-                                    em conversão. O site carrega super rápido e o resultado das nossas campanhas
+                                <p class="feedback-text" data-i18n="feedbacks.f1Text">"Entregaram nossa landing page
+                                    antes do prazo e com foco total
+                                    em conversão. O site carrega super rápido e os resultados das nossas campanhas
                                     melhoraram muito."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Thiago Nogueira</span>
-                                    <span class="author-position">Diretor de Marketing</span>
+                                    <span class="author-position" data-i18n="feedbacks.f1Role">Diretor de
+                                        Marketing</span>
                                 </div>
                             </div>
                             <!-- Feedback 2 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"O novo e-commerce resolveu nosso problema com vendas pelo
+                                <p class="feedback-text" data-i18n="feedbacks.f2Text">"O novo e-commerce resolveu nosso
+                                    problema com vendas pelo
                                     celular. A navegação mobile ficou perfeita, o checkout intuitivo e as reclamações de
                                     erro no carrinho zeraram."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Mariana Costa</span>
-                                    <span class="author-position">Proprietária de Marca de Roupas</span>
+                                    <span class="author-position" data-i18n="feedbacks.f2Role">Proprietária de Marca de
+                                        Roupas</span>
                                 </div>
                             </div>
                             <!-- Feedback 3 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"O redesign modernizou nossa marca e deixou o site com um
+                                <p class="feedback-text" data-i18n="feedbacks.f3Text">"O redesign modernizou nossa
+                                    marca e deixou o site com um
                                     visual premium. O melhor foi que cuidaram de tudo sem perdermos nosso rankeamento no
                                     Google."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Roberto Almeida</span>
-                                    <span class="author-position">Sócio-Gerente de Consultoria</span>
+                                    <span class="author-position" data-i18n="feedbacks.f3Role">Sócio-Gerente de
+                                        Consultoria</span>
                                 </div>
                             </div>
                             <!-- Feedback 4 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Não entendo de programação, mas a equipe teve paciência para
+                                <p class="feedback-text" data-i18n="feedbacks.f4Text">"Não entendo de programação, mas a
+                                    equipe teve paciência para
                                     explicar cada etapa. O site ficou limpo e super fácil de eu mesma atualizar meus
                                     projetos."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Camila Ferraz</span>
-                                    <span class="author-position">Arquiteta</span>
+                                    <span class="author-position" data-i18n="feedbacks.f4Role">Arquiteta</span>
                                 </div>
                             </div>
                             <!-- Feedback 5 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Refizeram uma landing page que não convertia. Melhoraram a
+                                <p class="feedback-text" data-i18n="feedbacks.f5Text">"Refizeram uma landing page que
+                                    não convertia. Melhoraram a
                                     disposição e as chamadas de ação. Foram rápidos nos ajustes e a campanha já deu
                                     outro resultado."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Lucas Viana</span>
-                                    <span class="author-position">Gestor de Tráfego</span>
+                                    <span class="author-position" data-i18n="feedbacks.f5Role">Gestor de Tráfego</span>
                                 </div>
                             </div>
                             <!-- Duplicates for seamless loop -->
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Entregaram nossa landing page antes do prazo e com foco total
-                                    em conversão. O site carrega super rápido e o resultado das nossas campanhas
+                                <p class="feedback-text" data-i18n="feedbacks.f1Text">"Entregaram nossa landing page
+                                    antes do prazo e com foco total
+                                    em conversão. O site carrega super rápido e os resultados das nossas campanhas
                                     melhoraram muito."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Thiago Nogueira</span>
-                                    <span class="author-position">Diretor de Marketing</span>
+                                    <span class="author-position" data-i18n="feedbacks.f1Role">Diretor de
+                                        Marketing</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"O novo e-commerce resolveu nosso problema com vendas pelo
+                                <p class="feedback-text" data-i18n="feedbacks.f2Text">"O novo e-commerce resolveu nosso
+                                    problema com vendas pelo
                                     celular. A navegação mobile ficou perfeita, o checkout intuitivo e as reclamações de
                                     erro no carrinho zeraram."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Mariana Costa</span>
-                                    <span class="author-position">Proprietária de Marca de Roupas</span>
+                                    <span class="author-position" data-i18n="feedbacks.f2Role">Proprietária de Marca de
+                                        Roupas</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"O redesign modernizou nossa marca e deixou o site com um
+                                <p class="feedback-text" data-i18n="feedbacks.f3Text">"O redesign modernizou nossa
+                                    marca e deixou o site com um
                                     visual premium. O melhor foi que cuidaram de tudo sem perdermos nosso rankeamento no
                                     Google."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Roberto Almeida</span>
-                                    <span class="author-position">Sócio-Gerente de Consultoria</span>
+                                    <span class="author-position" data-i18n="feedbacks.f3Role">Sócio-Gerente de
+                                        Consultoria</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Não entendo de programação, mas a equipe teve paciência para
+                                <p class="feedback-text" data-i18n="feedbacks.f4Text">"Não entendo de programação, mas a
+                                    equipe teve paciência para
                                     explicar cada etapa. O site ficou limpo e super fácil de eu mesma atualizar meus
                                     projetos."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Camila Ferraz</span>
-                                    <span class="author-position">Arquiteta</span>
+                                    <span class="author-position" data-i18n="feedbacks.f4Role">Arquiteta</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Refizeram uma landing page que não convertia. Melhoraram a
+                                <p class="feedback-text" data-i18n="feedbacks.f5Text">"Refizeram uma landing page que
+                                    não convertia. Melhoraram a
                                     disposição e as chamadas de ação. Foram rápidos nos ajustes e a campanha já deu
                                     outro resultado."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Lucas Viana</span>
-                                    <span class="author-position">Gestor de Tráfego</span>
+                                    <span class="author-position" data-i18n="feedbacks.f5Role">Gestor de Tráfego</span>
                                 </div>
                             </div>
                         </div>
@@ -528,107 +609,119 @@
                             <!-- Feedback 6 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"A criação do e-commerce fluiu muito bem e a comunicação foi
+                                <p class="feedback-text" data-i18n="feedbacks.f6Text">"A criação do e-commerce fluiu
+                                    muito bem e a comunicação foi
                                     super transparente. A loja está no ar, rápida e integrada perfeitamente com nosso
                                     sistema de envios."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Juliana Mendes</span>
-                                    <span class="author-position">CEO de Cosméticos Naturais</span>
+                                    <span class="author-position" data-i18n="feedbacks.f6Role">CEO de Cosméticos
+                                        Naturais</span>
                                 </div>
                             </div>
                             <!-- Feedback 7 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Precisávamos de alguém para programar nosso layout. O redesign
+                                <p class="feedback-text" data-i18n="feedbacks.f7Text">"Precisávamos de alguém para
+                                    programar nosso layout. O redesign
                                     ficou exatamente igual ao que desenhamos no Figma, pixel por pixel. Código limpo e
                                     entrega pontual."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Felipe Carvalho</span>
-                                    <span class="author-position">Tech Lead</span>
+                                    <span class="author-position" data-i18n="feedbacks.f7Role">Tech Lead</span>
                                 </div>
                             </div>
                             <!-- Feedback 8 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"O site novo ficou excelente, mas o destaque foi o cumprimento
+                                <p class="feedback-text" data-i18n="feedbacks.f8Text">"O site novo ficou excelente, mas
+                                    o destaque foi o cumprimento
                                     rigoroso do cronograma. A gestão do projeto e os reportes semanais me deram muita
                                     segurança."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Renata Borges</span>
-                                    <span class="author-position">Consultora de RH</span>
+                                    <span class="author-position" data-i18n="feedbacks.f8Role">Consultora de RH</span>
                                 </div>
                             </div>
                             <!-- Feedback 9 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"o site da minha clínica ficou direta ao ponto, sem poluição
+                                <p class="feedback-text" data-i18n="feedbacks.f9Text">"O site da minha clínica ficou
+                                    direto ao ponto, sem poluição
                                     visual e super funcional. É a vitrine perfeita para receber os pacientes que vêm do
                                     Instagram."</p>
                                 <div class="feedback-author">
-                                    <span class="author-name">Dra. Beatriz Gusmão</span>
-                                    <span class="author-position">Odontologista</span>
+                                    <span class="author-name" data-i18n="feedbacks.f9Name">Dra. Beatriz Gusmão</span>
+                                    <span class="author-position" data-i18n="feedbacks.f9Role">Odontologista</span>
                                 </div>
                             </div>
                             <!-- Feedback 10 -->
                             <div class="feedback-card">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"A CriaWeb recriou nossa loja do zero com uma estrutura muito
+                                <p class="feedback-text" data-i18n="feedbacks.f10Text">"A CriaWeb recriou nossa loja do
+                                    zero com uma estrutura muito
                                     estável. Tivemos um pico de acessos na Black Friday e o site não caiu em nenhum
                                     momento. Trabalho de profissionais."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">André Luiz Rocha</span>
-                                    <span class="author-position">Empreendedor</span>
+                                    <span class="author-position" data-i18n="feedbacks.f10Role">Empreendedor</span>
                                 </div>
                             </div>
                             <!-- Duplicates for seamless loop -->
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"A criação do e-commerce fluiu muito bem e a comunicação foi
+                                <p class="feedback-text" data-i18n="feedbacks.f6Text">"A criação do e-commerce fluiu
+                                    muito bem e a comunicação foi
                                     super transparente. A loja está no ar, rápida e integrada perfeitamente com nosso
                                     sistema de envios."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Juliana Mendes</span>
-                                    <span class="author-position">CEO de Cosméticos Naturais</span>
+                                    <span class="author-position" data-i18n="feedbacks.f6Role">CEO de Cosméticos
+                                        Naturais</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"Precisávamos de alguém para programar nosso layout. O redesign
+                                <p class="feedback-text" data-i18n="feedbacks.f7Text">"Precisávamos de alguém para
+                                    programar nosso layout. O redesign
                                     ficou exatamente igual ao que desenhamos no Figma, pixel por pixel. Código limpo e
                                     entrega pontual."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Felipe Carvalho</span>
-                                    <span class="author-position">Tech Lead</span>
+                                    <span class="author-position" data-i18n="feedbacks.f7Role">Tech Lead</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"O site novo ficou excelente, mas o destaque foi o cumprimento
+                                <p class="feedback-text" data-i18n="feedbacks.f8Text">"O site novo ficou excelente, mas
+                                    o destaque foi o cumprimento
                                     rigoroso do cronograma. A gestão do projeto e os reportes semanais me deram muita
                                     segurança."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">Renata Borges</span>
-                                    <span class="author-position">Consultora de RH</span>
+                                    <span class="author-position" data-i18n="feedbacks.f8Role">Consultora de RH</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"o site da minha clínica ficou direta ao ponto, sem poluição
+                                <p class="feedback-text" data-i18n="feedbacks.f9Text">"O site da minha clínica ficou
+                                    direto ao ponto, sem poluição
                                     visual e super funcional. É a vitrine perfeita para receber os pacientes que vêm do
                                     Instagram."</p>
                                 <div class="feedback-author">
-                                    <span class="author-name">Dra. Beatriz Gusmão</span>
-                                    <span class="author-position">Odontologista</span>
+                                    <span class="author-name" data-i18n="feedbacks.f9Name">Dra. Beatriz Gusmão</span>
+                                    <span class="author-position" data-i18n="feedbacks.f9Role">Odontologista</span>
                                 </div>
                             </div>
-                            <div class="feedback-card">
+                            <div class="feedback-card" aria-hidden="true">
                                 <div class="stars">⭐⭐⭐⭐⭐</div>
-                                <p class="feedback-text">"A CriaWeb recriou nossa loja do zero com uma estrutura muito
+                                <p class="feedback-text" data-i18n="feedbacks.f10Text">"A CriaWeb recriou nossa loja do
+                                    zero com uma estrutura muito
                                     estável. Tivemos um pico de acessos na Black Friday e o site não caiu em nenhum
                                     momento. Trabalho de profissionais."</p>
                                 <div class="feedback-author">
                                     <span class="author-name">André Luiz Rocha</span>
-                                    <span class="author-position">Empreendedor</span>
+                                    <span class="author-position" data-i18n="feedbacks.f10Role">Empreendedor</span>
                                 </div>
                             </div>
                         </div>
@@ -645,35 +738,44 @@
             <div class="footer-grid">
                 <!-- Coluna 1: Portfólio -->
                 <div class="footer-col">
-                    <h4 class="footer-title">Portfólio</h4>
+                    <h4 class="footer-title" data-i18n="footer.portfolio">Portfólio</h4>
                     <ul class="footer-links">
-                        <li><a href="https://axioma-two.vercel.app/" target="_blank">Axioma Construtora</a></li>
-                        <li><a href="https://bierebarba.vercel.app/" target="_blank">Bier & Barba</a></li>
-                        <li><a href="https://mesa-agora.vercel.app/" target="_blank">Mesa Ágora</a></li>
-                        <li><a href="https://nathantransportes.com/" target="_blank">Nathan Transportes</a></li>
-                        <li><a href="https://santadesign.vercel.app/" target="_blank">Santa Design</a></li>
-                        <li><a href="https://vorastudio.vercel.app" target="_blank">VÖRA Studio</a></li>
-                        <li><a href="https://kryptoncar.vercel.app/" target="_blank">Krypton Car</a></li>
+                        <li><a href="https://axioma-two.vercel.app/" target="_blank" rel="noopener noreferrer">Axioma
+                                Construtora</a></li>
+                        <li><a href="https://bierebarba.vercel.app/" target="_blank" rel="noopener noreferrer">Bier &
+                                Barba</a></li>
+                        <li><a href="https://mesa-agora.vercel.app/" target="_blank" rel="noopener noreferrer">Mesa
+                                Ágora</a></li>
+                        <li><a href="https://nathantransportes.com/" target="_blank" rel="noopener noreferrer">Nathan
+                                Transportes</a></li>
+                        <li><a href="https://santadesign.vercel.app/" target="_blank" rel="noopener noreferrer">Santa
+                                Design</a></li>
+                        <li><a href="https://vorastudio.vercel.app" target="_blank" rel="noopener noreferrer">VÖRA
+                                Studio</a></li>
+                        <li><a href="https://kryptoncar.vercel.app/" target="_blank" rel="noopener noreferrer">Krypton
+                                Car</a></li>
                     </ul>
                 </div>
 
                 <!-- Coluna 2: Menu -->
                 <div class="footer-col">
-                    <h4 class="footer-title">Menu</h4>
+                    <h4 class="footer-title" data-i18n="footer.menu">Menu</h4>
                     <ul class="footer-links">
-                        <li><a href="#home">Início</a></li>
-                        <li><a href="#services">Sobre</a></li>
-                        <li><a href="#about">Timeline</a></li>
-                        <li><a href="#projects">Portfólio</a></li>
-                        <li><a href="#feedbacks">Feedbacks</a></li>
+                        <li><a href="#home" data-i18n="nav.home">Início</a></li>
+                        <li><a href="#services" data-i18n="nav.about">Sobre</a></li>
+                        <li><a href="#about" data-i18n="nav.timeline">Timeline</a></li>
+                        <li><a href="#projects" data-i18n="nav.portfolio">Portfólio</a></li>
+                        <li><a href="#feedbacks" data-i18n="nav.feedbacks">Feedbacks</a></li>
                     </ul>
                 </div>
 
                 <!-- Coluna 3: Redes Sociais -->
                 <div class="footer-col">
-                    <h4 class="footer-title">Redes Sociais</h4>
+                    <h4 class="footer-title" data-i18n="footer.socials">Redes Sociais</h4>
                     <div class="footer-socials">
-                        <a href="https://instagram.com/agenciacriaweb" target="_blank" class="footer-social-link">
+                        <a href="https://instagram.com/agenciacriaweb" target="_blank" rel="noopener noreferrer"
+                            class="footer-social-link" aria-label="Instagram da CriaWeb"
+                            data-i18n-aria="instagramAria">
                             <span class="social-icon-wrapper">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                     <path
@@ -681,8 +783,9 @@
                                 </svg>
                             </span>
                         </a>
-                        <a href="https://wa.me/5547991959708?text=Ol%C3%A1,%20gostaria%20de%20fazer%20um%20site%20profissional!"
-                            target="_blank" class="footer-social-link">
+                        <a href="https://wa.me/5547991959708?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20site%20profissional!"
+                            target="_blank" rel="noopener noreferrer" class="footer-social-link"
+                            aria-label="WhatsApp da CriaWeb" data-i18n-aria="whatsappAria" data-i18n-whatsapp>
                             <span class="social-icon-wrapper">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                     <path
@@ -699,7 +802,7 @@
             </div>
 
             <div class="footer-copyright">
-                <p>© 2026 CriaWeb. Todos os direitos reservados.</p>
+                <p data-i18n="footer.copyright">© 2026 CriaWeb. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
@@ -707,6 +810,7 @@
     <!-- GSAP (Scroll Paralax / Reveal na Dobra) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 
