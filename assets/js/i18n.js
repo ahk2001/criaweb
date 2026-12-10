@@ -288,7 +288,8 @@
         }
     };
 
-    const SUPPORTED_LANGS = ['pt', 'en', 'es'];
+    const SUPPORTED_LANGS = ['es', 'pt', 'en'];
+    const DEFAULT_LANG = 'es';
     const STORAGE_KEY = 'criaweb-lang';
 
     function resolvePath(obj, path) {
@@ -314,7 +315,7 @@
             // Ignore storage access issues
         }
 
-        return 'pt';
+        return DEFAULT_LANG;
     }
 
     function saveLanguage(lang) {
@@ -326,13 +327,14 @@
     }
 
     function getWhatsAppUrl(lang) {
-        const dict = TRANSLATIONS[lang] || TRANSLATIONS.pt;
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS[DEFAULT_LANG];
         return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(dict.whatsappText)}`;
     }
 
     window.CriaWebI18n = {
         translations: TRANSLATIONS,
         supportedLangs: SUPPORTED_LANGS,
+        defaultLang: DEFAULT_LANG,
         detectInitialLanguage,
         saveLanguage,
         resolvePath,

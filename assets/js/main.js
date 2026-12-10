@@ -118,12 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
         langTrigger.setAttribute('aria-expanded', 'true');
     };
 
-    let currentLang = 'pt';
+    const defaultLang = (i18n && i18n.defaultLang) || 'es';
+    let currentLang = defaultLang;
     let onLanguageChangeCallbacks = [];
 
     const applyLanguage = (lang, { persist = false, isInitial = false } = {}) => {
         if (!i18n) return;
-        const targetLang = i18n.supportedLangs.includes(lang) ? lang : 'pt';
+        const targetLang = i18n.supportedLangs.includes(lang) ? lang : defaultLang;
         const dict = i18n.translations[targetLang];
         if (!dict) return;
 
@@ -250,8 +251,8 @@ document.addEventListener('DOMContentLoaded', () => {
         applyLanguage(i18n.detectInitialLanguage(), { persist: false, isInitial: true });
     } else if (animatedText) {
         const textStr = animatedText.innerText.trim();
-        const textParts = textStr.split('soluções reais."');
-        renderQuoteAnimation(textParts[0] || textStr, 'soluções reais."', false);
+        const textParts = textStr.split('soluciones reales."');
+        renderQuoteAnimation(textParts[0] || textStr, 'soluciones reales."', false);
     }
 
     // Scroll Suave para Links Internos (Navbar)
