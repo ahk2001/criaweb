@@ -1,5 +1,5 @@
 (function () {
-    const WHATSAPP_NUMBER = '5547991959708';
+    const WHATSAPP_NUMBER = '34653276056';
 
     const TRANSLATIONS = {
         pt: {
@@ -55,8 +55,6 @@
                 p2Desc: 'Focado na experiência híbrida de barbearia e cervejas artesanais, com um sistema de agendamento integrado.',
                 p3Category: 'E-commerce',
                 p3Desc: 'Uma plataforma de e-commerce centrada na beleza e particularidades de uma mesa que eleva o padrão de qualquer ambiente.',
-                p4Category: 'Portal Corporativo',
-                p4Desc: 'Um portal corporativo robusto com sistema de entrega integrada.',
                 p5Category: 'Portfólio Dinâmico',
                 p5Desc: 'Um site de portfólio dinâmico para uma agência criativa, focado na narrativa visual forte de jogadores.',
                 p6Category: 'Studio de Lash Design',
@@ -150,8 +148,6 @@
                 p2Desc: 'Focused on the hybrid barbershop and craft beer experience, featuring an integrated booking system.',
                 p3Category: 'E-commerce',
                 p3Desc: 'An e-commerce platform centered on the beauty and craftsmanship of a table that elevates any space.',
-                p4Category: 'Corporate Portal',
-                p4Desc: 'A robust corporate portal with an integrated delivery system.',
                 p5Category: 'Dynamic Portfolio',
                 p5Desc: 'A dynamic portfolio website for a creative agency, focused on bold visual storytelling for athletes.',
                 p6Category: 'Lash Design Studio',
@@ -245,8 +241,6 @@
                 p2Desc: 'Enfocado en la experiencia híbrida de barbería y cervezas artesanales, con un sistema de reservas integrado.',
                 p3Category: 'E-commerce',
                 p3Desc: 'Una plataforma de e-commerce centrada en la belleza y los detalles de una mesa que eleva el nivel de cualquier ambiente.',
-                p4Category: 'Portal Corporativo',
-                p4Desc: 'Un portal corporativo robusto con sistema de entregas integrado.',
                 p5Category: 'Portafolio Dinámico',
                 p5Desc: 'Un sitio de portafolio dinámico para una agencia creativa, enfocado en una narrativa visual potente para deportistas.',
                 p6Category: 'Estudio de Lash Design',
